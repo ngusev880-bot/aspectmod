@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "aspectmod",
+  "version": "${version}",
+  "name": "1 to 1 Aspect Mod",
+  "description": "Square aspect ratio.",
+  "authors": [
+    "Nikita"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.nikita.aspectmod.AspectModClient"
+    ]
+  },
+  "mixins": [
+    "aspectmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

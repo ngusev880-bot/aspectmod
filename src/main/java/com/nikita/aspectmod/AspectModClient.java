@@ -13,6 +13,9 @@ public class AspectModClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // ВКЛЮЧАЕМ HUD:
+        TargetHudRenderer.register();
+
         // Регистрируем кнопку B
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aspectmod.toggle",

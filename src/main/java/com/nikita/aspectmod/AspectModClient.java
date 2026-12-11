@@ -62,8 +62,7 @@ class TargetHudRenderer {
             if (!(target instanceof PlayerEntity)) return;
             if (target == mc.player) return;
 
-            Vec3d camPos = context.camera().getPos();
-            Vec3d targetPos = target.getLerpedPos(context.tickDelta());
+            Vec3d targetPos = target.getLerpedPos(context.tickCounter().getTickDelta(false));
             
             double x = targetPos.x - camPos.x;
             double y = targetPos.y + target.getHeight() + 0.5 - camPos.y;

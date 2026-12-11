@@ -62,6 +62,10 @@ class TargetHudRenderer {
             if (!(target instanceof PlayerEntity)) return;
             if (target == mc.player) return;
 
+            // ВОТ ТА САМАЯ ПРОПАВШАЯ СТРОЧКА (позиция камеры):
+            Vec3d camPos = context.camera().getPos();
+            
+            // И вот эта, которую мы исправили в прошлый раз:
             Vec3d targetPos = target.getLerpedPos(context.tickCounter().getTickDelta(false));
             
             double x = targetPos.x - camPos.x;

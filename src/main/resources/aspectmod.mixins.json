@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.nikita.aspectmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "GameRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

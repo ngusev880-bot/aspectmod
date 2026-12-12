@@ -14,9 +14,10 @@ import org.lwjgl.glfw.GLFW;
 
 public class AspectModClient implements ClientModInitializer {
     public static boolean isSquare = false;
-    public static boolean disableParticles = false; // Наша будущая оптимизация
+    public static boolean disableParticles = false;
     private static KeyBinding toggleKey;
     private static KeyBinding particleKey;
+    private static KeyBinding menuKey; // Новая кнопка для меню
 
     @Override
     public void onInitializeClient() {
@@ -29,50 +30,49 @@ public class AspectModClient implements ClientModInitializer {
         particleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aspectmod.particles", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.aspectmod"
         ));
+        
+        // Кнопка Right Shift для открытия меню
+        menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.aspectmod.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.aspectmod"
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.wasPressed()) {
                 isSquare = !isSquare;
                 if (client.player != null) {
-                    client.player.sendMessage(net.minecraft.text.Text.literal("§a[Мод] Режим 1:1: " + (isSquare ? "ВКЛ" : "ВЫКЛ")), true);
+                    client.player.sendMessage(Text.literal("§a[Мод] Режим 1:1: " + (isSquare ? "ВКЛ" : "ВЫКЛ")), true);
                 }
             }
             while (particleKey.wasPressed()) {
                 disableParticles = !disableParticles;
                 if (client.player != null) {
-                    client.player.sendMessage(net.minecraft.text.Text.literal("§a[Мод] Оптимизация: " + (disableParticles ? "ВКЛ" : "ВЫКЛ")), true);
+                    client.player.sendMessage(Text.literal("§a[Мод] Оптимизация: " + (disableParticles ? "ВКЛ" : "ВЫКЛ")), true);
                 }
+            }
+            // Открытие меню по Right Shift
+            while (menuKey.wasPressed()) {
+                client.setScreen(new GabenMenuScreen());
             }
         });
 
-        // 2D TARGET HUD (он не ломается от 1:1)
+        // 2D TARGET HUD
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient mc = MinecraftClient.getInstance();
             if (mc.world == null || mc.player == null) return;
 
             if (mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof PlayerEntity target && target != mc.player) {
-                
                 int screenWidth = drawContext.getScaledWindowWidth();
                 int screenHeight = drawContext.getScaledWindowHeight();
-                
-                // Позиция: чуть правее и выше прицела
                 int x = screenWidth / 2 + 15;
                 int y = screenHeight / 2 - 20;
-
-                String name = target.getName().getString();
-                String hp = "HP: " + Math.round(target.getHealth()) + " ❤";
-                int armor = target.getArmor();
-
-                // Черный полупрозрачный фон
+                
                 drawContext.fill(x - 2, y - 2, x + 80, y + 28, 0x80000000);
-
-                // Рисуем текст
-                drawContext.drawText(mc.textRenderer, Text.literal(name), x, y, 0xFFFFFF, true);
-                drawContext.drawText(mc.textRenderer, Text.literal(hp), x, y + 10, 0x55FF55, true);
-                if (armor > 0) {
-                    drawContext.drawText(mc.textRenderer, Text.literal("ARM: " + armor), x, y + 20, 0x55AAFF, true);
+                drawContext.drawText(mc.textRenderer, Text.literal(target.getName().getString()), x, y, 0xFFFFFF, true);
+                drawContext.drawText(mc.textRenderer, Text.literal("HP: " + Math.round(target.getHealth())), x, y + 10, 0x55FF55, true);
+                if (target.getArmor() > 0) {
+                    drawContext.drawText(mc.textRenderer, Text.literal("ARM: " + target.getArmor()), x, y + 20, 0x55AAFF, true);
                 }
             }
         });
     }
-                }
+}
